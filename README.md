@@ -28,3 +28,5 @@ I used CSS custom properties (the ones already defined in globals.css) and refer
 The biggest issue i faced while building was the design constraints, like while creating something so minimal and actually making it look nice, i have to use an animation library (i am familiar with notion so i used that)
 
 A small bug i faced was that the error messages were jumping the layout when they appeared because i didn't account for the height. Fixed that by using `height: 0` in the initial state and `height: "auto"` in animate state, i also added a min-height to the conatiner so that the layout doesn't shift
+
+The deployment with netlify is pretty straight forward so that went smoothly
