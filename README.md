@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Internal Tools Access Form
 
-## Getting Started
+### How i implemeted the regex validation
 
-First, run the development server:
+So forst i used a regex pattern `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` (which i got through gpt) to check if the email format is valid. Then I divided the email string by the "@" symbol and named the second part "domain".
+I stored all blocked domains like gmail.com, yahoo.com etc in an array and used includes() to check if the user's domain matches the one i added in the blocked domains array.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Character count validation
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+I just used length property on the reason string. Every time the user types, the onChange handler updates the state and displays the current length.
+Then while submission i used the condition to check whether the length of the submitted "reason" is greater than 20 characters or not.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Form Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I created two validation functions: one foe "email" and one for "reason".
+When the user submits the form, I call both functions and only proceed if both return true. The validation also gets triggered on input change if there was already an error showing, so users get immediate feedback when they fix their mistake which improves the user experience
 
-## Learn More
+### Success State
 
-To learn more about Next.js, take a look at the following resources:
+I used a simple boolean state called "submitted". When form validates successfully, i set it to true. Then I used AnimatePresence from "motion"(animation library) to swap between the form and success message with smooth transitions.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Design System
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+I used CSS custom properties (the ones already defined in globals.css) and referenced them through Tailwind classes. For colors i used the colors that were told in the assignment repo.
 
-## Deploy on Vercel
+## Problem I Faced
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The biggest issue i faced while building was the design constraints, like while creating something so minimal and actually making it look nice, i have to use an animation library (i am familiar with notion so i used that)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A small bug i faced was that the error messages were jumping the layout when they appeared because i didn't account for the height. Fixed that by using `height: 0` in the initial state and `height: "auto"` in animate state, i also added a min-height to the conatiner so that the layout doesn't shift
